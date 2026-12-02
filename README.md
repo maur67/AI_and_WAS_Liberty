@@ -1,5 +1,7 @@
 # IBM WebSphere Liberty Log Analyzer with Ollama
 
+![IBM WAS ND Log Analyzer Cover](./assets/liberty_log_analyzer_banner.jpg)
+
 Local, privacy-preserving log normalization, SHA-256 hash deduplication, and automated diagnostic reporting for **IBM WebSphere Liberty** (`messages.log` / `trace.log`) powered by **Python 3** and **Ollama** (`qwen2.5-coder:0.5b`). Designed for middleware engineers, DevOps/SRE teams, and edge/local AI workflows.
 
 ## Repository Structure
