@@ -13,7 +13,7 @@ Local, privacy-preserving log normalization, SHA-256 hash deduplication, and aut
 ├── NOTICE
 ├── .gitignore
 └── assets/
-    └── liberty_log_analyzer_banner.png
+    └── liberty_log_analyzer_banner.jpg
 ```
 
 ## Prerequisites and Quick Start
