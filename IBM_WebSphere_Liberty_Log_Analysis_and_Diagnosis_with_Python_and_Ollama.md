@@ -10,6 +10,7 @@ This guide provides a complete **Python 3** solution for normalizing, hash-dedup
 - [2. Normalization Logic, Deduplication, and Inference Parameters](#2-normalization-logic-deduplication-and-inference-parameters)
 - [3. Python Script (`liberty_log_analyzer.py`)](#3-python-script-liberty_log_analyzerpy)
 - [4. Execution and Operational Notes](#4-execution-and-operational-notes)
+- [5. Example of liberty diagnosis report](#5-example-of-liberty-diagnosis-report)
 
 ## 1. Environment and Model Setup
 
@@ -264,6 +265,42 @@ python3 liberty_log_analyzer.py /opt/ol/wlp/usr/servers/defaultServer/logs/messa
   --model qwen2.5-coder:0.5b \
   --threads 4 \
   --output liberty_diagnosis_report.md
+```
+
+## 5. Example of liberty diagnosis report
+
+```bash
+**Exception and Errors to Diagnose**
+
+### **Event #1**
+| HASH: 8fa0f6244132f435 | OCCURRENCES: 1 |
+| --- |
+| <TS> <TID> WMQ.commonservices.trace                                     I Reconnection failed for ActivationSpec 'jakarta.jms.Queue:queue://QM_TEST/DEV.QUEUE.<N>@QM_TEST <-<N>>'. Exception details: '
+Message : com.ibm.mq.jakarta.connector.DetailedResourceAdapterInternalException: MQJCA1011: Failed to allocate a JMS connection., error code: MQJCA1011 An internal error caused an attempt to allocate a connection to fail. See the linked exception for details of the failure.
+Class : class com.ibm.mq.jakarta.connector.DetailedResourceAdapterInternalException
+Stack : com.ibm.mq.jakarta.connector.services.JCAExceptionBuilder.buildException(JCAExceptionBuilder.java:<N>)
+: com.ibm.mq.jakarta.connector.services.JCAExceptionBuilder.buildException(JCAExceptionBuilder.java:<N>)
+: com.ibm.mq.jakarta.connector.inbound.ConnectionHandler.allocateConnection(ConnectionHandler.java:<N>)
+: com.ibm.mq.jakarta.connector.inbound.MessageEndpointDeployment.acquireConnection(MessageEndpointDeployment.java:<N>)
+: com.ibm.mq.jakarta.connector.inbound.ConnectionHelperThread.run(ConnectionHelperThread.java:<N>)
+: com.ibm.msg.client.commonservices.workqueue.WorkQueueItem.runTask(WorkQueueItem.java:<N>)
+: com.ibm.msg.client.commonservices.workqueue.SimpleWorkQueueItem.runItem(SimpleWorkQueueItem.java:<N>)
+: com.ibm.msg.client.commonservices.workqueue.WorkQueueManager.runWorkQueueItem(WorkQueueManager.java:<N>)
+: com.ibm.msg.client.commonservices.j2se.workqueue.WorkQueueManagerImplementation$ThreadPoolWorker.run(WorkQueueManagerImplementation.java:<N>)
+Caused by [<N>] --> Message : com.ibm.msg.client.jakarta.jms.DetailedIllegalStateException: JMSWMQ0018: Failed to connect to queue manager 'QM_TEST' with connection mode 'Client' and host name 'ibm-mq-svc(<N>)'.
+Check the queue manager is started and if running in client mode, check there is a listener running. Please see the linked exception for more information.
+
+### **Resolution Actions**
+
+1. **Verify Connection Mode**: Ensure that the queue manager is configured to use client mode.
+2. **Check Listener Status**: If the queue manager is not running in client mode, ensure that there is a listener running on it.
+3. **Review Queue Manager Logs**: Check the logs for any errors or warnings related to the connection attempt.
+
+**Additional Considerations**
+
+- **Resource Adapter Configuration**: Ensure that the resource adapter is correctly configured to use client mode.
+- **Queue Manager Configuration**: Verify that the queue manager is configured to allow connections from the client.
+- **Client-Side Logs**: Check the logs for any errors or warnings related to the connection attempt.
 ```
 
 * **Output verification:** the script exits with code `0` and generates a structured report containing the unique 16-character hashes and occurrence counts.
