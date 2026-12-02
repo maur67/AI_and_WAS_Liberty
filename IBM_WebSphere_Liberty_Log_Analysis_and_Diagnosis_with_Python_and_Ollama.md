@@ -1,5 +1,7 @@
 # IBM WebSphere Liberty Log Analysis and Diagnosis with Python and Ollama
 
+![IBM WAS ND Log Analyzer Cover](./assets/liberty_log_analyzer_banner.jpg)
+
 This guide provides a complete **Python 3** solution for normalizing, hash-deduplicating, and automatically diagnosing **IBM WebSphere Liberty** log files (`messages.log` / `trace.log`) using **Ollama** with the `qwen2.5-coder:0.5b` model.
 
 ## Table of Contents
