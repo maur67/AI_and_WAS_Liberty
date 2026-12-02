@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables, secrets, and local keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
+secrets.*
+
+# Log files and generated diagnostic reports
+*.log
+liberty_diagnosis_report*.md
+
+# OS generated files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE / Editor directories
+.vscode/
+.idea/

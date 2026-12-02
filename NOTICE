@@ -1,0 +1,17 @@
+IBM WebSphere Liberty Log Analysis and Diagnosis with Python and Ollama
+Copyright (c) 2026 Maurizio Delle Fratte. All rights reserved.
+
+This project is licensed under the MIT License (see LICENSE file).
+
+Third-Party Attributions and Trademarks:
+- IBM and IBM WebSphere Liberty are trademarks or registered trademarks of
+  International Business Machines Corporation in the United States and/or other
+  countries.
+- Ollama and Qwen / qwen2.5-coder are trademarks or works of their respective
+  creators and maintainers.
+- Python is a registered trademark of the Python Software Foundation.
+- Linux is a registered trademark of Linus Torvalds.
+
+Mention of third-party software, message codes (such as CWWK* messages), or
+platforms in this repository does not imply sponsorship, endorsement, or
+affiliation by their respective owners.
