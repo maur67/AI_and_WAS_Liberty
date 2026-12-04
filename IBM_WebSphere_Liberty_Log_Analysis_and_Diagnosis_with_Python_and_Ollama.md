@@ -24,6 +24,8 @@ pip install ollama
 > [!NOTE]
 > Make sure the local Ollama daemon is active and reachable before running `liberty_log_analyzer.py`.
 
+***WARNING: in this Lab, ollama Is invoked in http so beware it is not a secure protocol***
+
 ## 2. Normalization Logic, Deduplication, and Inference Parameters
 
 * **Pre-hash normalization:** WebSphere Liberty logs contain timestamps (`[12/1/26, 19:41:00:123 CET]`), hexadecimal thread IDs (`0000002a`), process/correlation IDs, UUIDs, and memory addresses. Replacing them with placeholders (`<TS>`, `<TID>`, `<ID>`, `<UUID>`, `<HEX>`, `<N>`) *before* computing the SHA-256 hash prevents the same exception repeated across different threads or timestamps from being treated as a distinct error.
