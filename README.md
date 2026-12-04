@@ -28,6 +28,8 @@ ollama pull qwen2.5-coder:0.5b
 pip install ollama
 ```
 
+***WARNING: in this Lab, ollama Is invoked in http so beware it is not a secure protocol***
+
 3. Read the complete technical guide in [IBM WebSphere Liberty Log Analysis and Diagnosis with Python and Ollama](./IBM_WebSphere_Liberty_Log_Analysis_and_Diagnosis_with_Python_and_Ollama.md) and run the analyzer:
 
 ```bash
