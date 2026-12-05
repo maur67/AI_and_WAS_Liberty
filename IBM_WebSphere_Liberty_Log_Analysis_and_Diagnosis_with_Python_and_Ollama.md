@@ -24,7 +24,9 @@ pip install ollama
 > [!NOTE]
 > Make sure the local Ollama daemon is active and reachable before running `liberty_log_analyzer.py`.
 
-***WARNING: in this Lab, ollama Is invoked in http so beware it is not a secure protocol***
+
+> [!WARNING]
+> in this Lab, ollama Is invoked in http so beware it is not a secure protocol
 
 ## 2. Normalization Logic, Deduplication, and Inference Parameters
 
@@ -271,7 +273,8 @@ python3 liberty_log_analyzer.py /opt/ol/wlp/usr/servers/defaultServer/logs/messa
 
 ## 5. Example of liberty diagnosis report
 
-```bash
+
+<hr>
 **Exception and Errors to Diagnose**
 
 ### **Event #1**
@@ -303,10 +306,13 @@ Check the queue manager is started and if running in client mode, check there is
 - **Resource Adapter Configuration**: Ensure that the resource adapter is correctly configured to use client mode.
 - **Queue Manager Configuration**: Verify that the queue manager is configured to allow connections from the client.
 - **Client-Side Logs**: Check the logs for any errors or warnings related to the connection attempt.
-```
 
-* **Output verification:** the script exits with code `0` and generates a structured report containing the unique 16-character hashes and occurrence counts.
-* **Best practices with `qwen2.5-coder:0.5b`:** given the compact size of the model (`0.5B` parameters), always cross-check IBM message codes (`CWWK*`) and suggested `server.xml` changes against official **IBM Documentation** before applying modifications in production environments.
+By following these steps, you can diagnose and resolve the issue with the JMS connection in IBM WebSphere Liberty.
+<hr>
+
+> [!NOTE]
+> **Output verification:** the script exits with code `0` and generates a structured report containing the unique 16-character hashes and occurrence counts.
+> **Best practices with `qwen2.5-coder:0.5b`:** given the compact size of the model (`0.5B` parameters), always cross-check IBM message codes (`CWWK*`) and suggested `server.xml` changes against official **IBM Documentation** before applying modifications in production environments.
 
 > [!WARNING]
 > Always verify suggested `server.xml`, TLS/keystore, datasource, or resource adapter changes against official IBM documentation before applying them in production environments.
